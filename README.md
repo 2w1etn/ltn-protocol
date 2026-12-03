@@ -61,7 +61,7 @@ Run `python tests/interoperability.py` after building the language samples. The 
 
 ## Bridge apps
 
-The Innovate MTS, CAN Signal, and WinOLS apps live in the [separate bridges project](bridges/README.md), which has its own solution and consumes versioned LTN packages.
+The Innovate MTS and CAN Signal apps live in the [bridges project](bridges/README.md), which has its own solution and consumes versioned LTN packages. [LTN to WinOLS](https://github.com/2w1etn/ltn-winols) is a standalone app that depends on this protocol.
 
 ## Use from LT Nexus Datalog and LTDyno
 

@@ -1,7 +1,6 @@
 <Solution>
   <Project Path="CanSignalBridge/CanSignalBridge.csproj" />
   <Project Path="InnovateMtsBridge/InnovateMtsBridge.csproj" />
-  <Project Path="LtnToWinOls/LtnToWinOls.csproj" />
   <Folder Name="/Shared/">
     <Project Path="shared/dotnet/Ltn.Windows/Ltn.Windows.csproj" />
   </Folder>
