@@ -1,0 +1,14 @@
+.toolchain/
+artifacts/
+.venv/
+dotnet/**/bin/
+dotnet/**/obj/
+bridges/**/bin/
+bridges/**/obj/
+tests/**/bin/
+tests/**/obj/
+**/target/
+**/__pycache__/
+**/*.egg-info/
+python/build/
+*.identity

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/dotnet/">
+    <Project Path="dotnet/Ltn.Protocol/Ltn.Protocol.csproj" />
+    <Project Path="dotnet/Ltn.Samples/Ltn.Samples.csproj" />
+    <Project Path="dotnet/Ltn.WebSockets/Ltn.WebSockets.csproj" />
+  </Folder>
+</Solution>

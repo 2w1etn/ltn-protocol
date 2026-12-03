@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Authors>Damien Jorgensen</Authors>
+    <Company>$(Authors)</Company>
+    <Copyright>Copyright (c) 2026 Damien Jorgensen</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <LtnProtocolVersion Condition="'$(LtnProtocolVersion)' == ''">1.0.0</LtnProtocolVersion>
+    <LtnPackageSource Condition="'$(LtnPackageSource)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../artifacts/packages'))</LtnPackageSource>
+    <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(LtnPackageSource)</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Link="LICENSE" Pack="true" PackagePath=""
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

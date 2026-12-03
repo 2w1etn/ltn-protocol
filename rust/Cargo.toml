@@ -1,0 +1,23 @@
+[package]
+name = "ltn-protocol"
+version = "1.0.0"
+authors = ["Damien Jorgensen"]
+edition = "2024"
+license = "MIT"
+description = "LTN Protocol v1 TCP telemetry and LAN discovery"
+autobins = false
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[[bin]]
+name = "ltn-publish"
+path = "src/bin/publish.rs"
+
+[[bin]]
+name = "ltn-consume"
+path = "src/bin/consume.rs"

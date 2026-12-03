@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ltn-protocol"
+version = "1.0.0"
+description = "LTN Protocol v1 telemetry client and publisher"
+requires-python = ">=3.11"
+authors = [{name = "Damien Jorgensen"}]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+ltn-publish = "ltn_protocol.cli:publisher_main"
+ltn-consume = "ltn_protocol.cli:consumer_main"

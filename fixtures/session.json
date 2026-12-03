@@ -1,0 +1,67 @@
+{
+  "catalog": {
+    "type": "catalog",
+    "sourceId": "18d84102-1bf4-43d6-a463-d6bd10039e50",
+    "instanceId": "4c43a13f-f745-46d5-92d6-722238ef80fe",
+    "runId": "12b66455-6d61-4eb6-8221-8fde18421b81",
+    "name": "Fixture publisher",
+    "channels": [
+      {
+        "id": "rpm",
+        "name": "Engine speed",
+        "group": "Engine",
+        "description": null,
+        "unit": "rpm",
+        "valueType": "number",
+        "minimum": 0,
+        "maximum": 8000,
+        "nominalRateHz": 10,
+        "originSourceId": "18d84102-1bf4-43d6-a463-d6bd10039e50",
+        "originChannelId": "rpm",
+        "relayHop": 0
+      }
+    ]
+  },
+  "subscribe": {
+    "type": "subscribe",
+    "runId": "12b66455-6d61-4eb6-8221-8fde18421b81",
+    "channelIds": [
+      "rpm"
+    ]
+  },
+  "samples": {
+    "type": "samples",
+    "runId": "12b66455-6d61-4eb6-8221-8fde18421b81",
+    "samples": [
+      {
+        "channelId": "rpm",
+        "sequence": 42,
+        "quality": "good",
+        "sampledUtc": "2026-08-26T14:20:01.250Z",
+        "numberValue": 2450.5,
+        "textValue": null,
+        "originSourceId": "18d84102-1bf4-43d6-a463-d6bd10039e50",
+        "originRunId": "12b66455-6d61-4eb6-8221-8fde18421b81",
+        "originChannelId": "rpm",
+        "relayHop": 0
+      }
+    ]
+  },
+  "heartbeat": {
+    "type": "heartbeat",
+    "sentUtc": "2026-08-26T14:20:05Z"
+  },
+  "discover": {
+    "type": "discover",
+    "requestId": "8ebc9c33-6c89-48ec-a02c-0eb36de894bc"
+  },
+  "source": {
+    "type": "source",
+    "requestId": "8ebc9c33-6c89-48ec-a02c-0eb36de894bc",
+    "sourceId": "18d84102-1bf4-43d6-a463-d6bd10039e50",
+    "instanceId": "4c43a13f-f745-46d5-92d6-722238ef80fe",
+    "name": "Fixture publisher",
+    "tcpPort": 50423,
+    "webSocketPort": 50422
+  }
+}
