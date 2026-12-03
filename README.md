@@ -1,10 +1,26 @@
 # LTN Protocol
 
-LTN streams live, typed measurements over a trusted local network. A publisher serves several clients, and a client can subscribe to several publishers. The .NET, Java, Python, and Rust libraries share the same [v1 wire specification](PROTOCOL.md) and [message fixtures](fixtures/session.json).
+LTN is an open protocol for streaming live automotive measurements over a local network. It was created for dyno testing, where useful data comes from the vehicle, the dyno and instruments elsewhere in the test cell. Several independent devices can send data at the same time, and several applications can use those streams.
+
+## Capturing data during a power run
+
+A technician in the vehicle selects the channels they want to collect, such as engine speed, boost pressure or intake air temperature. The vehicle datalogger streams those channels directly to the dyno computer. During the power run, the dyno logger records the incoming measurements as they arrive alongside its own power and torque data. The technician can then review what the vehicle was doing at each stage of the pull from a single run record.
+
+A gas analyser can stream exhaust gas measurements. Separate temperature and pressure sensors can publish readings through their own interfaces. Each source operates independently, and the dyno computer can store the selected channels together with the run.
+
+## Sharing live data with other applications
+
+Each application can choose the channels it needs. While the dyno logger records a run, a customer-facing display can subscribe to the live power and RPM data published by the dyno. It can show a power-run graph and an RPM gauge over the existing network connection, with no dedicated signal wire or serial link to the display.
+
+## Demo desktop collector
+
+The LTN project will include a standalone demo desktop application that connects to several LTN sources. It will list the available channels and units, display live readings, and record selected measurements. It will give users a way to try the workflow with the project’s sample publishers or their own compatible devices.
 
 Created by **Damien Jorgensen**. You can use, modify, and redistribute LTN under the MIT License. Include the copyright and license notices in copies or substantial portions of the project. [License](LICENSE)
 
 ## Build locally
+
+The .NET, Java, Python, and Rust libraries share the same [v1 wire specification](PROTOCOL.md) and [message fixtures](fixtures/session.json).
 
 | Implementation | Build from this directory | Output |
 | --- | --- | --- |
@@ -62,18 +78,3 @@ Run `python tests/interoperability.py` after building the language samples. The 
 ## Bridge apps
 
 The Innovate MTS and CAN Signal apps live in the [bridges project](bridges/README.md), which has its own solution and consumes versioned LTN packages. [LTN to WinOLS](https://github.com/2w1etn/ltn-winols) is a standalone app that depends on this protocol.
-
-## Use from LT Nexus Datalog and LTDyno
-
-`LtnLocalRoot` is an opt-in MSBuild property for local test builds. Set it to this repository's root. Datalog references the .NET 10 project and uses the new publisher with the existing Datalog identity store. LTDyno references the matching .NET Framework 4.8 build and uses the shared frame reader and writer on both its producer and its consumer. LTDyno owns its runtime catalogue, buffered subscription handoff, and measurement mapping.
-
-```powershell
-# From the LTN Protocol checkout
-$LtnCheckout = (Get-Location).Path
-dotnet build dotnet/Ltn.Protocol -c Debug -f net48
-
-# From the Datalog checkout, in the same PowerShell session
-dotnet test tests/ECUDataLog.HostTests/ECUDataLog.HostTests.csproj "-p:LtnLocalRoot=$LtnCheckout" --filter FullyQualifiedName~NexusIntegrationTests
-```
-
-For LTDyno, pass `"/p:LtnLocalRoot=$LtnCheckout"` to Visual Studio MSBuild when building `tests/LTDyno.Tests/LTDyno.Tests.csproj`, then run the built Framework executable with `--only LiveStream`. Build the library and LTDyno with the same configuration.
